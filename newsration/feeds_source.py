@@ -5,35 +5,36 @@ FEEDS = {
         "topics": {
             "top": {
                 "title": "Top Stories",
-                "url": "http://feeds.bbci.co.uk/news/rss.xml",
+                "url": "https://feeds.bbci.co.uk/news/rss.xml",
             },
             "world": {
                 "title": "World",
-                "url": "http://feeds.bbci.co.uk/news/world/rss.xml",
+                "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
             },
-            "uk": {"title": "UK", "url": "http://feeds.bbci.co.uk/news/uk/rss.xml"},
+            "uk": {"title": "UK", "url": "https://feeds.bbci.co.uk/news/uk/rss.xml"},
             "sport": {
                 "title": "Sport",
-                "url": "http://feeds.bbci.co.uk/sport/rss.xml",
+                "url": "https://feeds.bbci.co.uk/sport/rss.xml",
             },
             "technology": {
                 "title": "Technology",
-                "url": "http://feeds.bbci.co.uk/news/technology/rss.xml",
+                "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
             },
             "politics": {
                 "title": "Politics",
-                "url": "http://feeds.bbci.co.uk/news/politics/rss.xml",
+                "url": "https://feeds.bbci.co.uk/news/politics/rss.xml",
             },
             "business": {
                 "title": "Business",
-                "url": "http://feeds.bbci.co.uk/news/business/rss.xml",
+                "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
             },
         },
     },
     "guardian": {
         "title": "The Guardian",
-        "default_topic": "uk",
+        "default_topic": "uk-news",
         "topics": {
+            "uk-news": {"title": "UK", "url": "https://www.theguardian.com/uk-news/rss"},
             "uk": {"title": "UK", "url": "https://www.theguardian.com/uk/rss"},
             "world": {"title": "World", "url": "https://www.theguardian.com/world/rss"},
             "opinion": {
@@ -57,55 +58,55 @@ FEEDS = {
         "topics": {
             "home": {
                 "title": "Home Page",
-                "url": "http://www.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+                "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
             },
             "world": {
                 "title": "World",
-                "url": "http://www.nytimes.com/services/xml/rss/nyt/World.xml",
+                "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
             },
             "us": {
                 "title": "US",
-                "url": "http://www.nytimes.com/services/xml/rss/nyt/US.xml",
+                "url": "https://rss.nytimes.com/services/xml/rss/nyt/US.xml",
             },
             "nyregion": {
                 "title": "NY / Region",
-                "url": "http://www.nytimes.com/services/xml/rss/nyt/NYRegion.xml",
+                "url": "https://rss.nytimes.com/services/xml/rss/nyt/NYRegion.xml",
             },
             "business": {
                 "title": "Business",
-                "url": "http://feeds.nytimes.com/nyt/rss/Business",
+                "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
             },
             "tech": {
                 "title": "Technology",
-                "url": "http://feeds.nytimes.com/nyt/rss/Technology",
+                "url": "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml",
             },
             "science": {
                 "title": "Science",
-                "url": "http://www.nytimes.com/services/xml/rss/nyt/Science.xml",
+                "url": "https://rss.nytimes.com/services/xml/rss/nyt/Science.xml",
             },
             "health": {
                 "title": "Health",
-                "url": "http://www.nytimes.com/services/xml/rss/nyt/Health.xml",
+                "url": "https://rss.nytimes.com/services/xml/rss/nyt/Health.xml",
             },
             "sports": {
                 "title": "Sports",
-                "url": "http://www.nytimes.com/services/xml/rss/nyt/Sports.xml",
+                "url": "https://rss.nytimes.com/services/xml/rss/nyt/Sports.xml",
             },
             "opinion": {
                 "title": "Opinion",
-                "url": "http://rss.nytimes.com/services/xml/rss/nyt/Opinion.xml",
+                "url": "https://rss.nytimes.com/services/xml/rss/nyt/Opinion.xml",
             },
             "arts": {
                 "title": "Arts",
-                "url": "http://www.nytimes.com/services/xml/rss/nyt/Arts.xml",
+                "url": "https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml",
             },
             "style": {
                 "title": "Fashion &amp; Style",
-                "url": "http://www.nytimes.com/services/xml/rss/nyt/FashionandStyle.xml",
+                "url": "https://rss.nytimes.com/services/xml/rss/nyt/FashionandStyle.xml",
             },
             "travel": {
                 "title": "Travel",
-                "url": "http://rss.nytimes.com/services/xml/rss/nyt/Travel.xml",
+                "url": "https://rss.nytimes.com/services/xml/rss/nyt/Travel.xml",
             },
         },
     },
