@@ -1,10 +1,10 @@
 import logging.handlers
-from multiprocessing.pool import ThreadPool
+from concurrent.futures import ThreadPoolExecutor
 import gzip
 
 from flask import Flask, request, render_template
 from flask_caching import Cache
-import werkzeug
+
 
 app = Flask(__name__, instance_relative_config=True, template_folder="templates")
 
@@ -28,8 +28,8 @@ app.logger.addHandler(handler)
 app.logger.info("Started app")
 
 # Configure caching
-cache = Cache(app, config={"CACHE_TYPE": "simple"})
-cache.init_app(app)
+cache = Cache(app, config={"CACHE_TYPE": "SimpleCache"})
+app.pool = ThreadPoolExecutor(max_workers=4)
 
 # Register blueprints
 from newsration.views import home
@@ -51,23 +51,13 @@ def internal_server_error(error):
     return render_template("errors/500.html"), 500
 
 
-@app.errorhandler(werkzeug.exceptions.HTTPException)
-def unhandled_exception(ex):
-    app.logger.error("Unhandled Exception: %s", ex)
-    return render_template("errors/500.html"), 500
-
-
-@app.before_first_request
-def initialize():
-    app.pool = ThreadPool(4)
-
-
 @app.after_request
 def after(response):
-    if response.status_code < 200 or response.status_code >= 300:
-        app.logger.error("response status: " + response.status)
+    if response.status_code >= 400:
+        app.logger.error("response status: %s", response.status)
     else:
-        response.headers["Vary"] = "Accept-Encoding"
+        response.vary.add("Accept-Encoding")
+        response.vary.add("Cookie")
         return gzip_response(response)
 
     return response
@@ -83,7 +73,7 @@ def gzip_response(response):
     ]
     if (
         response.mimetype not in mimetypes
-        or "gzip" not in request.headers.get("Accept-Encoding", "").lower()
+        or request.accept_encodings["gzip"] <= 0
         or "Content-Encoding" in response.headers
         or response.direct_passthrough
     ):

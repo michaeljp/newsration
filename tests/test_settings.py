@@ -33,6 +33,6 @@ class TestSettings(unittest.TestCase):
 
         self.assertEqual(response.status_code, 302)
         self.assertIn(
-            "sources=; Expires=Thu, 01-Jan-1970 00:00:00 GMT; Path=/",
+            "sources=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Path=/",
             response.headers["Set-Cookie"],
         )

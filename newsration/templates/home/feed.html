@@ -1,11 +1,15 @@
+{% if feed %}
 <h2>{{ feed.title }}</h2>
 <div class="feeds">
   <ul>
     {% for entry in feed.entries %}
-    <li><a href="{{ entry.url }}">{{ entry.title }} <span class="published">{{ entry.published }}<span></a><p>{{ entry.summary }}</p></li>
+    <li>{% if entry.url %}<a href="{{ entry.url }}">{% endif %}{{ entry.title }} <span class="published">{{ entry.published }}</span>{% if entry.url %}</a>{% endif %}<p>{{ entry.summary }}</p></li>
     {% else %}
-    <li><em>No entries here so far</em>
+    <li><em>No entries here so far</em></li>
     {% endfor %}
   </ul>
   <a href="#">Back to top &#8593;</a>
 </div>
+{% else %}
+<p>This feed is unavailable</p>
+{% endif %}

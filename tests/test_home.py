@@ -10,6 +10,7 @@ class TestHome(unittest.TestCase):
 
     @mock.patch("newsration.views.home.feed_service")
     def test_index(self, mock_feed_service):
+        mock_feed_service.get_top_feeds.return_value = [mock.Mock(entries=[])]
         result = self.client.get("/")
 
         self.assertEqual(result.status_code, 200)

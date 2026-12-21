@@ -14,7 +14,7 @@ from newsration.models import Feed, Entry, Topic
 def get_top_feeds(active_app=current_app) -> List[Feed]:
     sources = [source["url"] for source in get_sources()]
     results = active_app.pool.map(get_feed, sources[:4])
-    return results
+    return list(results)
 
 
 def get_feed(
@@ -23,8 +23,12 @@ def get_feed(
     if not topic:
         topic = str(FEEDS[source]["default_topic"])
     url = FEEDS[source]["topics"][topic]["url"]
-    rss_feed = get_feed_from_url(url)
-    return parse_feed(rss_feed, max_articles)
+    try:
+        rss_feed = get_feed_from_url(url)
+        return parse_feed(rss_feed, max_articles)
+    except Exception:
+        app.logger.exception("Feed unavailable for %s/%s", source, topic)
+        return None
 
 
 def get_sources(cookie_sources=None, feeds=FEEDS) -> List[Dict[str, Any]]:
@@ -55,7 +59,11 @@ def validate(source: str, topic: Optional[str], feeds=FEEDS) -> bool:
 
 @cache.memoize(timeout=300)
 def get_feed_from_url(url: str) -> atoma.rss.RSSChannel:
-    feed_text = urllib.request.urlopen(url).read()
+    limit = 5 * 1024 * 1024
+    with urllib.request.urlopen(url, timeout=8) as response:
+        feed_text = response.read(limit + 1)
+    if len(feed_text) > limit:
+        raise ValueError("RSS feed exceeds 5 MiB")
     return atoma.parse_rss_bytes(feed_text)
 
 
@@ -69,17 +77,14 @@ def parse_feed(rss_feed: atoma.rss.RSSChannel, max_articles: Optional[int]) -> F
 def parse_entry(entry: atoma.rss.RSSItem) -> Entry:
     return Entry(
         title=entry.title,
-        url=entry.link,
+        url=entry.link if (entry.link or "").startswith(("https://", "http://")) else None,
         summary=parse_description(entry.description),
         published=humanise_time(entry.pub_date),
     )
 
 
 def strip_tags(value: str) -> str:
-    while "<" in value and ">" in value:
-        value = re.sub("<[^>]+>|&nbsp;", " ", value)
-
-    return value.strip()
+    return re.sub(r"<[^>]*>|&nbsp;", " ", value).strip()
 
 
 def humanise_time(date: datetime.datetime) -> str:
@@ -96,9 +101,7 @@ def humanise_time(date: datetime.datetime) -> str:
 
         return value
 
-    except Exception as e:
-        with app.app_context():
-            current_app.logger.error("Error humanising time:{0}".format(date), e)
+    except (TypeError, OverflowError):
         return ""
 
 
@@ -113,9 +116,5 @@ def parse_description(description) -> str:
             parsed_summary = parsed_summary.split(".", 1)[0]
 
         return parsed_summary
-    except Exception as e:
-        with app.app_context():
-            current_app.logger.error(
-                "Error parsing entry summary: {0}".format(description), e
-            )
+    except (AttributeError, TypeError):
         return ""

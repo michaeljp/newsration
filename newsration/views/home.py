@@ -13,7 +13,7 @@ def static_from_root():
 
 @mod.route("/")
 def index():
-    feeds = feed_service.get_top_feeds()
+    feeds = [feed for feed in feed_service.get_top_feeds() if feed]
     cookie_sources = request.cookies.get("sources")
     sources = feed_service.get_sources(cookie_sources)
     topics = []
@@ -25,7 +25,7 @@ def index():
         feeds=feeds,
         request_source=None,
         request_topic=None,
-    )
+    ), 200 if feeds else 503
 
 
 @mod.route("/<source>")
@@ -45,4 +45,4 @@ def source_feed(source, topic=None):
         feed=feed,
         request_source=source,
         request_topic=topic,
-    )
+    ), 200 if feed else 503
