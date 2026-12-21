@@ -15,11 +15,11 @@ class TestErrors(unittest.TestCase):
         self.assertEqual(result.status_code, 404)
         self.assertIn(b"Page Not Found", result.data)
 
-    def test_unhandledexception(self):
+    def test_method_not_allowed(self):
         result = self.client.put("/settings/")
 
-        self.assertEqual(result.status_code, 500)
-        self.assertIn(b"Something Went Wrong", result.data)
+        self.assertEqual(result.status_code, 405)
+        self.assertIn(b"Method Not Allowed", result.data)
 
     def test_internalservererror(self):
         mock_function = mock.Mock()

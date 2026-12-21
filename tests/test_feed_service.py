@@ -2,13 +2,9 @@ from newsration import app
 from typing import List
 import unittest
 from unittest import mock
-from multiprocessing.pool import ThreadPool
 from newsration import feed_service
 from datetime import datetime, timedelta, timezone
 
-
-class MockCurrentApp:
-    pool = ThreadPool(4)
 
 
 class MockFeed:
@@ -32,7 +28,7 @@ class TestFeedService(unittest.TestCase):
 
     @mock.patch("newsration.feed_service.get_feed_from_url", return_value=MockFeed())
     def test_get_top_feeds_returns_3_feeds(self, mock_get_feed_from_url):
-        top_feeds = feed_service.get_top_feeds(active_app=MockCurrentApp())
+        top_feeds = feed_service.get_top_feeds(active_app=app)
 
         self.assertEqual(3, len(top_feeds))
 
@@ -41,7 +37,7 @@ class TestFeedService(unittest.TestCase):
         feed = feed_service.get_feed("bbc")
 
         feed_service.get_feed_from_url.assert_called_with(
-            "http://feeds.bbci.co.uk/news/rss.xml"
+            "https://feeds.bbci.co.uk/news/rss.xml"
         )
         self.assertEqual(MockFeed().title, feed.title)
 
